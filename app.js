@@ -165,7 +165,7 @@ async function openBook(id) {
   stopSpeech();
   pageCache.clear();
   currentBook = await api(`/api/book?id=${encodeURIComponent(id)}`);
-  currentPageNumber = Math.max(1, Math.min(currentBook.currentPage || 1, currentBook.originalPageCount));
+  currentPageNumber = Math.max(1, Math.min(currentBook.currentPage || currentBook.startPage, currentBook.originalPageCount));
 
   $("shelfView").classList.add("hidden");
   $("readerView").classList.remove("hidden");
@@ -261,10 +261,13 @@ function shouldShowPdfPage(blocks) {
 }
 
 function renderPdfPagePreview() {
-  const src = `/api/pdf?id=${encodeURIComponent(currentBook.id)}#page=${currentPageNumber}&toolbar=0&navpanes=0`;
   return `
-    <div class="pdf-page-preview">
-      <iframe title="Σελίδα ${currentPageNumber}" src="${src}"></iframe>
+    <div class="pdf-page-preview" aria-label="Σελίδα χωρίς αναγνώσιμο κείμενο">
+      <div class="blank-page-cover">
+        <span>BookVoice</span>
+        <strong>${escapeHtml(currentBook.title)}</strong>
+        <em>Σελίδα ${currentPageNumber}</em>
+      </div>
     </div>
   `;
 }

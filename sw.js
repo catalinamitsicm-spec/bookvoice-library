@@ -1,4 +1,4 @@
-const CACHE_NAME = "bookvoice-v14";
+const CACHE_NAME = "bookvoice-v15";
 const ASSETS = [
   "./",
   "index.html",

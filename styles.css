@@ -383,13 +383,34 @@ h1 {
   min-height: 60vh;
 }
 
-.pdf-page-preview iframe {
-  width: min(100%, 760px);
-  min-height: 72vh;
-  border: 0;
-  border-radius: 6px;
-  background: white;
+.blank-page-cover {
+  display: grid;
+  align-content: space-between;
+  width: min(100%, 430px);
+  aspect-ratio: 0.68;
+  padding: clamp(22px, 5vw, 38px);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #2f6f62, #c99a3f);
+  color: white;
   box-shadow: 0 12px 30px rgba(28, 38, 34, 0.12);
+}
+
+.blank-page-cover span {
+  font-size: 0.8rem;
+  font-weight: 850;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.blank-page-cover strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.blank-page-cover em {
+  font-style: normal;
+  opacity: 0.86;
 }
 
 .player-bar {
