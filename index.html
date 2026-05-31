@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#274c43">
     <title>BookVoice Library</title>
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=server6">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="styles.css?v=ux1">
   </head>
   <body>
     <div class="app-shell">
@@ -61,30 +62,37 @@
 
             <div class="player-bar">
               <button id="playPause" class="primary-button">Ανάγνωση</button>
-              <button id="nextPageBottom" class="secondary-button">Επόμενη σελίδα</button>
-              <button id="jumpStory" class="secondary-button">Αρχή ιστορίας</button>
+              <button id="nextPageBottom" class="secondary-button">Επόμενη</button>
+              <button id="jumpStory" class="secondary-button">Αρχή</button>
               <button id="stopReading" class="secondary-button">Στοπ</button>
-              <label class="select-control">
-                <span>Αφηγητής</span>
-                <select id="voiceMode">
-                  <option value="auto">Αυτόματη</option>
-                  <option value="female">Γυναικεία</option>
-                  <option value="male">Ανδρική</option>
-                </select>
-              </label>
-              <label class="select-control">
-                <span>Ύφος</span>
-                <select id="readingStyle">
-                  <option value="natural">Φυσικό</option>
-                  <option value="audiobook">Ακουστικό βιβλίο</option>
-                  <option value="dramatic">Θεατρικό</option>
-                  <option value="calm">Ήρεμο</option>
-                </select>
-              </label>
-              <label class="speed-control">
-                <span>Ταχύτητα</span>
-                <input id="rateControl" type="range" min="0.6" max="1.6" value="1" step="0.1">
-              </label>
+              <button id="toggleSettings" class="secondary-button" aria-expanded="false">Ρυθμίσεις</button>
+              <div id="voiceSettings" class="settings-panel hidden">
+                <label class="select-control">
+                  <span>Αφηγητής</span>
+                  <select id="voiceMode">
+                    <option value="auto">Αυτόματη</option>
+                  </select>
+                </label>
+                <label class="select-control">
+                  <span>Διάλογος</span>
+                  <select id="dialogueVoice">
+                    <option value="auto">Διαφορετική αυτόματα</option>
+                  </select>
+                </label>
+                <label class="select-control">
+                  <span>Ύφος</span>
+                  <select id="readingStyle">
+                    <option value="natural">Φυσικό</option>
+                    <option value="audiobook">Ακουστικό βιβλίο</option>
+                    <option value="dramatic">Θεατρικό</option>
+                    <option value="calm">Ήρεμο</option>
+                  </select>
+                </label>
+                <label class="speed-control">
+                  <span>Ταχύτητα</span>
+                  <input id="rateControl" type="range" min="0.6" max="1.6" value="1" step="0.1">
+                </label>
+              </div>
             </div>
           </article>
         </section>
@@ -97,6 +105,6 @@
       <p id="translationText" class="translation-text"></p>
     </div>
 
-    <script src="app.js?v=fast1"></script>
+    <script src="app.js?v=ux1"></script>
   </body>
 </html>

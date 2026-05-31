@@ -504,6 +504,12 @@ function chooseVoiceForRole(role) {
 }
 
 function chooseDialogueVoice(narrator) {
+  const selected = $("dialogueVoice")?.value;
+  if (selected && selected !== "auto") {
+    const exact = speechSynthesis.getVoices().find((voice) => voice.name === selected);
+    if (exact) return exact;
+  }
+
   const voices = speechSynthesis.getVoices().filter((voice) => /^en[-_]/i.test(voice.lang));
   if (!voices.length) return narrator;
   return voices.find((voice) => !narrator || voice.name !== narrator.name) || narrator || voices[0] || null;
@@ -524,6 +530,10 @@ function speechPauseDelay(text) {
 
 function chooseVoice(mode) {
   const voices = speechSynthesis.getVoices().filter((voice) => /^en[-_]/i.test(voice.lang));
+  if (mode && mode !== "auto" && mode !== "female" && mode !== "male") {
+    const exact = voices.find((voice) => voice.name === mode);
+    if (exact) return exact;
+  }
   if (!voices.length || mode === "auto") {
     return voices.find((voice) => voice.default) || voices[0] || null;
   }
@@ -533,6 +543,27 @@ function chooseVoice(mode) {
   const hints = mode === "female" ? femaleHints : maleHints;
   const match = voices.find((voice) => hints.some((hint) => voice.name.toLowerCase().includes(hint)));
   return match || voices.find((voice) => voice.default) || voices[0] || null;
+}
+
+function populateVoiceMenus() {
+  const voices = speechSynthesis.getVoices().filter((voice) => /^en[-_]/i.test(voice.lang));
+  const narratorSelect = $("voiceMode");
+  const dialogueSelect = $("dialogueVoice");
+  if (!narratorSelect || !dialogueSelect || !voices.length) return;
+
+  const currentNarrator = narratorSelect.value || "auto";
+  const currentDialogue = dialogueSelect.value || "auto";
+  narratorSelect.innerHTML = `<option value="auto">Αυτόματη</option>`;
+  dialogueSelect.innerHTML = `<option value="auto">Διαφορετική αυτόματα</option>`;
+
+  voices.forEach((voice) => {
+    const label = `${voice.name} (${voice.lang})`;
+    narratorSelect.add(new Option(label, voice.name));
+    dialogueSelect.add(new Option(label, voice.name));
+  });
+
+  narratorSelect.value = [...narratorSelect.options].some((option) => option.value === currentNarrator) ? currentNarrator : "auto";
+  dialogueSelect.value = [...dialogueSelect.options].some((option) => option.value === currentDialogue) ? currentDialogue : "auto";
 }
 
 function pauseOrResumeSpeech() {
@@ -640,8 +671,14 @@ function bindEvents() {
   $("playPause").addEventListener("click", pauseOrResumeSpeech);
   $("stopReading").addEventListener("click", stopSpeech);
   $("voiceMode").addEventListener("change", stopSpeech);
+  $("dialogueVoice").addEventListener("change", stopSpeech);
   $("readingStyle").addEventListener("change", stopSpeech);
-  speechSynthesis.addEventListener?.("voiceschanged", () => chooseVoice($("voiceMode").value));
+  $("toggleSettings").addEventListener("click", () => {
+    const panel = $("voiceSettings");
+    const expanded = panel.classList.toggle("hidden") === false;
+    $("toggleSettings").setAttribute("aria-expanded", String(expanded));
+  });
+  speechSynthesis.addEventListener?.("voiceschanged", populateVoiceMenus);
   $("closeTranslation").addEventListener("click", () => $("translationPopup").classList.add("hidden"));
 
   $("backToShelf").addEventListener("click", () => {
@@ -682,6 +719,7 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
+  populateVoiceMenus();
   await loadBooks();
 }
 
