@@ -1,0 +1,17 @@
+{
+  "name": "BookVoice Library",
+  "short_name": "BookVoice",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fbfaf5",
+  "theme_color": "#274c43",
+  "description": "A personal PDF library with English read-aloud and word translation.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#274c43">
+    <title>BookVoice Library</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css?v=server6">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button back-button hidden" id="backToShelf" aria-label="Πίσω στη βιβλιοθήκη" title="Πίσω">
+          <span aria-hidden="true">&lsaquo;</span>
+        </button>
+        <div>
+          <p class="eyebrow">BookVoice</p>
+          <h1 id="screenTitle">Η βιβλιοθήκη μου</h1>
+        </div>
+        <label class="upload-button" title="Ανέβασμα PDF">
+          <input id="fileInput" type="file" accept="application/pdf" multiple>
+          <span aria-hidden="true">+</span>
+          <span>PDF</span>
+        </label>
+      </header>
+
+      <main>
+        <section id="shelfView" class="shelf-view" aria-label="Ράφι βιβλίων">
+          <div class="shelf-actions">
+            <button id="loadSample" class="secondary-button">Προσθήκη δείγματος</button>
+            <button id="clearLibrary" class="text-button">Καθαρισμός βιβλιοθήκης</button>
+          </div>
+          <div id="emptyState" class="empty-state">
+            <h2>Ανέβασε αγγλικά PDF βιβλία</h2>
+            <p>Η εφαρμογή θα βρει την πραγματική αρχή του βιβλίου, θα προσπεράσει περιεχόμενα/εισαγωγές και θα το διαβάσει δυνατά.</p>
+          </div>
+          <div id="bookShelf" class="book-shelf"></div>
+        </section>
+
+        <section id="readerView" class="reader-view hidden" aria-label="Αναγνώστης βιβλίου">
+          <aside class="contents-panel">
+            <div class="panel-heading">
+              <h2>Περιεχόμενα</h2>
+              <span id="pageCount"></span>
+            </div>
+            <div id="tocList" class="toc-list"></div>
+          </aside>
+
+          <article class="reading-panel">
+            <div class="reader-toolbar">
+              <button id="prevPage" class="icon-button" aria-label="Προηγούμενη σελίδα" title="Προηγούμενη">&lsaquo;</button>
+              <div class="page-status">
+                <span id="bookTitle"></span>
+                <strong id="pageStatus"></strong>
+              </div>
+              <button id="nextPage" class="icon-button" aria-label="Επόμενη σελίδα" title="Επόμενη">&rsaquo;</button>
+            </div>
+
+            <div id="pageText" class="page-text" lang="en"></div>
+
+            <div class="player-bar">
+              <button id="playPause" class="primary-button">Ανάγνωση</button>
+              <button id="nextPageBottom" class="secondary-button">Επόμενη σελίδα</button>
+              <button id="jumpStory" class="secondary-button">Αρχή ιστορίας</button>
+              <button id="stopReading" class="secondary-button">Στοπ</button>
+              <label class="select-control">
+                <span>Αφηγητής</span>
+                <select id="voiceMode">
+                  <option value="auto">Αυτόματη</option>
+                  <option value="female">Γυναικεία</option>
+                  <option value="male">Ανδρική</option>
+                </select>
+              </label>
+              <label class="select-control">
+                <span>Ύφος</span>
+                <select id="readingStyle">
+                  <option value="natural">Φυσικό</option>
+                  <option value="audiobook">Ακουστικό βιβλίο</option>
+                  <option value="dramatic">Θεατρικό</option>
+                  <option value="calm">Ήρεμο</option>
+                </select>
+              </label>
+              <label class="speed-control">
+                <span>Ταχύτητα</span>
+                <input id="rateControl" type="range" min="0.6" max="1.6" value="1" step="0.1">
+              </label>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="translationPopup" class="translation-popup hidden" role="dialog" aria-live="polite">
+      <button id="closeTranslation" class="close-button" aria-label="Κλείσιμο">x</button>
+      <p id="selectedWord" class="selected-word"></p>
+      <p id="translationText" class="translation-text"></p>
+    </div>
+
+    <script src="app.js?v=voice6"></script>
+  </body>
+</html>
